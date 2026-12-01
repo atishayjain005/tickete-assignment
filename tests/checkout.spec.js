@@ -70,3 +70,23 @@ test('gallery can be navigated with keyboard buttons', async ({ page }) => {
   await page.getByRole('button', { name: 'Previous trip image' }).press('Space');
   await expect(selected).toHaveAttribute('alt', 'Trip gallery photo 1 of 5');
 });
+
+test('demo prevents card entry and payment', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('complementary', { name: 'Demo notice' })).toContainText('No bookings, reservations or payments are made.');
+  await expect(page.getByRole('textbox', { name: 'Name on card' })).toBeDisabled();
+  await expect(page.getByRole('spinbutton', { name: 'Card number' })).toBeDisabled();
+  for (const button of await page.getByRole('button', { name: 'Payment unavailable in demo' }).all()) {
+    await expect(button).toBeDisabled();
+  }
+});
+for (const width of [320, 768, 1280]) {
+  test(`layout fits ${width}px viewport`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.getByRole('textbox', { name: 'Full name', exact: true }).fill('Demo visitor');
+    await expect(page.getByRole('textbox', { name: 'Full name', exact: true })).toBeVisible();
+    await page.screenshot({ path: `test-results/checkout-${width}.png`, fullPage: true });
+  });
+}

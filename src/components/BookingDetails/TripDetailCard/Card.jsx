@@ -100,7 +100,7 @@ export default function Card() {
               cancellation policy.
             </a>
           </p>
-          <button className="bg-black text-white text-lg font-semibold flex items-center justify-center gap-2 py-4 px-6 rounded-2xl mt-5 mb-4 w-full">
+          <button type="button" disabled className="opacity-60 cursor-not-allowed bg-black text-white text-lg font-semibold flex items-center justify-center gap-2 py-4 px-6 rounded-2xl mt-5 mb-4 w-full">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="23"
@@ -112,7 +112,7 @@ export default function Card() {
                 d="M18.375 6.875h-2.75V4.813a4.125 4.125 0 00-8.25 0v2.062h-2.75A1.375 1.375 0 003.25 8.25v9.625a1.375 1.375 0 001.375 1.375h13.75a1.375 1.375 0 001.375-1.375V8.25a1.375 1.375 0 00-1.375-1.375zM11.5 14.094a1.031 1.031 0 110-2.062 1.031 1.031 0 010 2.062zm2.75-7.219h-5.5V4.813a2.75 2.75 0 015.5 0v2.062z"
               ></path>
             </svg>
-            Confirm & pay
+            Payment unavailable in demo
           </button>
         </div>
       </div>
