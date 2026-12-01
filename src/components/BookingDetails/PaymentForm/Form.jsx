@@ -108,7 +108,7 @@ export default function Form() {
         </p>
         <Accordion
           title={
-            <p className="flex items-center gap-3">
+            <span className="flex items-center gap-3">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -130,7 +130,7 @@ export default function Form() {
                 ></rect>
               </svg>
               Credit & debit card
-            </p>
+            </span>
           }
           index={0}
           openIndex={openIndex}
@@ -258,7 +258,7 @@ export default function Form() {
         </Accordion>
         <Accordion
           title={
-            <p className="flex items-center gap-[15px] font-semibold">
+            <span className="flex items-center gap-[15px] font-semibold">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="35"
@@ -273,8 +273,8 @@ export default function Form() {
                   clipRule="evenodd"
                 ></path>
               </svg>
-              Coming soon
-            </p>
+              Apple Pay — unavailable
+            </span>
           }
           index={1}
           openIndex={openIndex}
@@ -283,7 +283,7 @@ export default function Form() {
         ></Accordion>
         <Accordion
           title={
-            <p className="flex items-center gap-[15px] font-semibold">
+            <span className="flex items-center gap-[15px] font-semibold">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="35"
@@ -306,8 +306,8 @@ export default function Form() {
                   d="M30 7.95l-3.154 7.344h-.973l1.173-2.569-2.07-4.775h1.026l1.495 3.663h.018l1.46-3.663H30z"
                 ></path>
               </svg>
-              Coming soon
-            </p>
+              Google Pay — unavailable
+            </span>
           }
           index={2}
           openIndex={openIndex}

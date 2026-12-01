@@ -39,3 +39,21 @@ test('field labels persist and phone input preserves leading zeroes', async ({ p
   const ids = await page.locator('input[id]').evaluateAll(inputs => inputs.map(input => input.id));
   expect(new Set(ids).size).toBe(ids.length);
 });
+
+test('FAQ opens and closes from keyboard with matching panel state', async ({ page }) => {
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'What should I do on my first trip to Rome?' });
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await trigger.focus();
+  await trigger.press('Enter');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('region', { name: 'What should I do on my first trip to Rome?' })).toBeVisible();
+  await trigger.press('Space');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).toBeFocused();
+});
+test('payment options expose active and unavailable states', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Credit & debit card' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('button', { name: /Apple Pay/i })).toBeDisabled();
+});
