@@ -1,31 +1,30 @@
-import React, { useState, useEffect } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useState } from "react";
 
 export default function SubNav({ mins }) {
-  const [timer, setTimer] = useState({ minutes: mins, seconds: 0 });
+  const duration = Number.isFinite(mins) ? Math.max(0, mins * 60_000) : 0;
+  const [remaining, setRemaining] = useState(() => Math.ceil(duration / 1000));
 
   useEffect(() => {
+    const deadline = Date.now() + duration;
+    const update = () => {
+      const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      setRemaining(seconds);
+      return seconds;
+    };
+    update();
     const interval = setInterval(() => {
-      setTimer((prevTimer) => {
-        if (prevTimer.seconds === 0) {
-          return { minutes: prevTimer.minutes - 1, seconds: 59 };
-        } else {
-          return { ...prevTimer, seconds: prevTimer.seconds - 1 };
-        }
-      });
+      if (update() === 0) clearInterval(interval);
     }, 1000);
-
     return () => clearInterval(interval);
-  }, [timer]);
+  }, [duration]);
 
   return (
-    <h5 className="bg-black text-center text-white text-xs lg:text-sm p-2 lg:p-[10px]">
-      Holding your tickets for&nbsp;
-      {timer.minutes === 0
-        ? setTimer((time) => {
-            return (time.minutes = 30), (time.seconds = 0);
-          })
-        : timer.minutes}
-      :{timer.seconds < 10 ? "0" + timer.seconds : timer.seconds}
-    </h5>
+    <p className="bg-black text-center text-white text-sm p-3">
+      {remaining > 0
+        ? <>Demo countdown: <span role="timer" aria-label="Demo time remaining">{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}</span> · No tickets are reserved.</>
+        : <span role="status">Demo countdown ended. No tickets were reserved.</span>}
+    </p>
   );
 }
+SubNav.propTypes = { mins: PropTypes.number.isRequired };

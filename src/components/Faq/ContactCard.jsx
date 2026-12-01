@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 export default function ContactCard({ imgSrc, title, btnText }) {
   return (
@@ -13,3 +13,9 @@ export default function ContactCard({ imgSrc, title, btnText }) {
     </div>
   );
 }
+
+ContactCard.propTypes = {
+  imgSrc: PropTypes.string,
+  title: PropTypes.node,
+  btnText: PropTypes.string,
+};

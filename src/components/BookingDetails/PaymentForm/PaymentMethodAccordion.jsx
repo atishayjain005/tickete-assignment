@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useId } from "react";
+import PropTypes from "prop-types";
 
 const PaymentMethodAccordion = ({
   title,
@@ -8,6 +9,7 @@ const PaymentMethodAccordion = ({
   setOpenIndex,
   disabled,
 }) => {
+  const panelId = useId();
   const isOpen = index === openIndex;
 
   const toggleAccordion = () => {
@@ -26,12 +28,16 @@ const PaymentMethodAccordion = ({
           : "border-black"
       } lg:p-6 p-4 rounded-2xl my-5 `}
     >
-      <div
-        className="flex justify-between items-center cursor-pointer"
+      <button
+        type="button"
+        disabled={disabled}
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        className="w-full text-left flex justify-between items-center disabled:cursor-not-allowed"
         onClick={toggleAccordion}
       >
-        <div>{title}</div>
-        <div>
+        <span>{title}</span>
+        <span aria-hidden="true">
           {isOpen ? (
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -62,11 +68,20 @@ const PaymentMethodAccordion = ({
               ></path>
             </svg>
           )}
-        </div>
-      </div>
-      {isOpen && <div>{children}</div>}
+        </span>
+      </button>
+      <div id={panelId} hidden={!isOpen}>{children}</div>
     </div>
   );
 };
 
 export default PaymentMethodAccordion;
+
+PaymentMethodAccordion.propTypes = {
+  title: PropTypes.node,
+  children: PropTypes.node,
+  index: PropTypes.number,
+  openIndex: PropTypes.number,
+  setOpenIndex: PropTypes.func.isRequired,
+  disabled: PropTypes.bool,
+};

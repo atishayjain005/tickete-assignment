@@ -34,3 +34,14 @@ body {
   width: 30px !important;
   border-radius: 8px !important;
 }
+
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid #3a5ccc;
+  outline-offset: 3px;
+}
+
+.skip-link { position: absolute; left: 1rem; top: -5rem; background: white; padding: 1rem; z-index: 100; }
+.skip-link:focus { top: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+}
