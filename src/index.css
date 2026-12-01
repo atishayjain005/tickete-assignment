@@ -34,3 +34,8 @@ body {
   width: 30px !important;
   border-radius: 8px !important;
 }
+
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid #3a5ccc;
+  outline-offset: 3px;
+}

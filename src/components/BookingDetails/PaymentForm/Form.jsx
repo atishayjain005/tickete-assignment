@@ -70,7 +70,7 @@ export default function Form() {
           />
           <InputField
             placeholder="Phone number"
-            type="number"
+            type="tel"
             name="phone-number"
           />
           <InputField placeholder="Email" type="email" name="email" />

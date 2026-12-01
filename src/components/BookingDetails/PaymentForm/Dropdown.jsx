@@ -1,3 +1,4 @@
+import { useId } from "react";
 import PropTypes from "prop-types";
 import Select from "react-select";
 
@@ -8,15 +9,16 @@ export default function Dropdown({
   colSpan,
   isMulti,
 }) {
+  const inputId = useId();
   return (
-    <div className={`${colSpan} flex items-center border p-2 rounded-2xl `}>
+    <div className={`min-w-0 ${colSpan || ""}`}>
+      <label htmlFor={inputId} className="block mb-2 text-sm text-[#60646C]">{placeholder}</label>
+      <div className="flex items-center border p-2 rounded-2xl">
       {icon}
       <Select
-        placeholder={
-          <span className="text-[#60646C]">
-            {placeholder}&nbsp;<span className="text-red-500">*</span>
-          </span>
-        }
+        inputId={inputId}
+        instanceId={inputId}
+        placeholder="Choose an option"
         isMulti={isMulti ? isMulti : false}
         className="w-full"
         components={{ IndicatorSeparator: () => null }}
@@ -30,6 +32,7 @@ export default function Dropdown({
         }}
         options={options}
       />
+      </div>
     </div>
   );
 }
