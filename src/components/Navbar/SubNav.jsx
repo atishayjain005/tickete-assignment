@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import PropTypes from "prop-types";
+import { useState, useEffect } from "react";
 
 export default function SubNav({ mins }) {
   const [timer, setTimer] = useState({ minutes: mins, seconds: 0 });
@@ -29,3 +30,7 @@ export default function SubNav({ mins }) {
     </h5>
   );
 }
+
+SubNav.propTypes = {
+  mins: PropTypes.number,
+};

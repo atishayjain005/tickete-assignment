@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import ContactCard from "../components/Faq/ContactCard";
 import FaqAccordion from "../components/Faq/FaqAccordion";
 

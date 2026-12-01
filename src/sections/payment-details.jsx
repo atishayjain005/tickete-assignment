@@ -1,4 +1,3 @@
-import React from "react";
 import Form from "../components/BookingDetails/PaymentForm/Form";
 import Card from "../components/BookingDetails/TripDetailCard/Card";
 import Header from "../components/BookingDetails/Header";

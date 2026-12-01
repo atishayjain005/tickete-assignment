@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 export default function Badge({ children, justify }) {
   return (
@@ -9,3 +9,8 @@ export default function Badge({ children, justify }) {
     </div>
   );
 }
+
+Badge.propTypes = {
+  children: PropTypes.node,
+  justify: PropTypes.string,
+};

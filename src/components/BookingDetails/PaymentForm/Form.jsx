@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import Header from "../Header";
+import { useState } from "react";
 import Badge from "./Badge";
 import InputField from "./InputField";
 import Dropdown from "./Dropdown";

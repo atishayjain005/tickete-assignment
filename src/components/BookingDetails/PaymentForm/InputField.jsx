@@ -1,4 +1,5 @@
-import React, { useRef, useState, useEffect } from "react";
+import PropTypes from "prop-types";
+import { useRef, useState, useEffect } from "react";
 
 export default function InputField({
   type,
@@ -48,3 +49,13 @@ export default function InputField({
     </div>
   );
 }
+
+InputField.propTypes = {
+  type: PropTypes.string,
+  className: PropTypes.string,
+  placeholder: PropTypes.string,
+  name: PropTypes.string,
+  id: PropTypes.string,
+  colSpan: PropTypes.string,
+  icon: PropTypes.node,
+};

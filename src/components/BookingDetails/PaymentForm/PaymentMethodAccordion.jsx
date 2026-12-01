@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import PropTypes from "prop-types";
 
 const PaymentMethodAccordion = ({
   title,
@@ -70,3 +70,12 @@ const PaymentMethodAccordion = ({
 };
 
 export default PaymentMethodAccordion;
+
+PaymentMethodAccordion.propTypes = {
+  title: PropTypes.node,
+  children: PropTypes.node,
+  index: PropTypes.number,
+  openIndex: PropTypes.number,
+  setOpenIndex: PropTypes.func.isRequired,
+  disabled: PropTypes.bool,
+};

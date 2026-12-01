@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 const FaqAccordion = ({
   question,
@@ -6,7 +6,6 @@ const FaqAccordion = ({
   index,
   openIndex,
   setOpenIndex,
-  disabled,
 }) => {
   const isOpen = index === openIndex;
 
@@ -36,3 +35,11 @@ const FaqAccordion = ({
 };
 
 export default FaqAccordion;
+
+FaqAccordion.propTypes = {
+  question: PropTypes.string,
+  children: PropTypes.node,
+  index: PropTypes.number,
+  openIndex: PropTypes.number,
+  setOpenIndex: PropTypes.func.isRequired,
+};

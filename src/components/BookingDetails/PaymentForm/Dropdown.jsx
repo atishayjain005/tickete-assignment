@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import PropTypes from "prop-types";
 import Select from "react-select";
 
 export default function Dropdown({
@@ -33,3 +33,11 @@ export default function Dropdown({
     </div>
   );
 }
+
+Dropdown.propTypes = {
+  options: PropTypes.array.isRequired,
+  placeholder: PropTypes.string,
+  icon: PropTypes.node,
+  colSpan: PropTypes.string,
+  isMulti: PropTypes.bool,
+};

@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 export default function Header({ className }) {
   return (
@@ -10,3 +10,7 @@ export default function Header({ className }) {
     </h1>
   );
 }
+
+Header.propTypes = {
+  className: PropTypes.string,
+};
