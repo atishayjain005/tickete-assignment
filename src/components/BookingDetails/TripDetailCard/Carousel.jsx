@@ -25,13 +25,15 @@ const gallery = [
 export default function CarouselComp() {
   const handleNav = (clickHandler, icon) => {
     return (
-      <div
+      <button
+        type="button"
+        aria-label={icon === "left" ? "Previous trip image" : "Next trip image"}
         className={`absolute top-0 bottom-0 ${
           icon == "left" ? "left-0" : "right-0"
         } flex justify-center items-center p-3 hover:opacity-85 cursor-pointer z-20`}
         onClick={clickHandler}
       >
-        <div className="w-9 h-9 flex justify-center items-center bg-white p-2 text-black rounded-full ">
+        <span aria-hidden="true" className="w-9 h-9 flex justify-center items-center bg-white p-2 text-black rounded-full ">
           {icon == "left" ? (
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -57,8 +59,8 @@ export default function CarouselComp() {
               ></path>
             </svg>
           )}
-        </div>
-      </div>
+        </span>
+      </button>
     );
   };
 
@@ -79,7 +81,7 @@ export default function CarouselComp() {
         Bestseller
       </p>
       <Carousel
-        selectedItem={ 2}
+        selectedItem={0}
         showStatus={false}
         showThumbs={false}
         infiniteLoop={true}
@@ -88,7 +90,7 @@ export default function CarouselComp() {
       >
         {gallery.map((image, i) => (
           <div key={i} className="rounded-3 relative ">
-            <img src={image.img} className="max-h-52" />
+            <img src={image.img} alt={`Trip gallery photo ${i + 1} of ${gallery.length}`} className="h-52 object-cover" />
           </div>
         ))}
       </Carousel>

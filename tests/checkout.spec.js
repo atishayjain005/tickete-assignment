@@ -57,3 +57,16 @@ test('payment options expose active and unavailable states', async ({ page }) =>
   await expect(page.getByRole('button', { name: 'Credit & debit card' })).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByRole('button', { name: /Apple Pay/i })).toBeDisabled();
 });
+
+test('gallery can be navigated with keyboard buttons', async ({ page }) => {
+  await page.goto('/');
+  const selected = page.locator('.slide.selected img').first();
+  await expect(selected).toHaveAttribute('alt', 'Trip gallery photo 1 of 5');
+  const next = page.getByRole('button', { name: 'Next trip image' });
+  await next.focus();
+  await next.press('Enter');
+  await expect(selected).toHaveAttribute('alt', 'Trip gallery photo 2 of 5');
+  await expect(next).toBeFocused();
+  await page.getByRole('button', { name: 'Previous trip image' }).press('Space');
+  await expect(selected).toHaveAttribute('alt', 'Trip gallery photo 1 of 5');
+});
